@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  height: 100vh; /* full viewport height */
+  font-family: Arial, sans-serif;
+  justify-content: center;
+  align-items: stretch; /* make flex items full height */
+  background-color: #f0f0f0;
+}
+
+
+/* Left section (ToDo image area) */
+/* Left section */
+.left-section {
+  flex: 1.7;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-right: 2px solid #000; /* full height border */
+  min-width: 300px;
+}
+.left-section img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit:contain ;
+}
+
+/* Right section */
+.right-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 300px;
+}
+
+form {
+  width: 100%;
+  max-width: 400px;
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* shadow added */
+}
+
+/* Labels */
+label {
+  font-size: 18px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  background-color: white;
+  border: 1px solid black;
+  margin-bottom: 25px;
+  font-size: 16px;
+  color: #000;
+  outline: none;
+  border-radius: 6px;
+}
+
+/* Button */
+button {
+  padding: 16px 20px;
+  width: 100%;
+  background: linear-gradient(135deg, #f39c12, #f1c40f);
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Link section */
+p {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+a {
+  margin-left: 6px;
+  color: #007acc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #005f99;
+}
+
+/* Responsive: hide image on small screens */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .left-section {
+    display: none;
+  }
+
+  .right-section {
+    width: 100%;
+    padding: 20px;
+  }
+}

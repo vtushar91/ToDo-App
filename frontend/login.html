@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="CSS/style.css" />
+  <link rel="icon" href="images/todo_favicon.png" />
+  <title>Todo - Login</title>
+  <style>
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+    .toast {
+      background: #333;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    }
+    .toast.success { background: #4caf50; }
+    .toast.error { background: #f44336; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes fadeout { from { opacity: 1;} to { opacity: 0; transform: translateY(20px);} }
+  </style>
+</head>
+<body>
+
+<div class="left-section">
+  <img src="Images/ToDo.png" alt="ToDo Graphic" style="max-height: 80%;" />
+</div>
+
+<div class="right-section">
+  <form id="login-form">
+    <label for="login-user">Username</label><br />
+    <input type="text" id="login-user" name="username" required minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" /><br /><br />
+
+    <label for="user-pass">Password</label><br />
+    <input type="password" id="user-pass" name="password" required minlength="8" maxlength="15" /><br /><br />
+
+    <button type="submit">Login</button>
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+  </form>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+function showToast(message, type = "success") {
+  const container = document.getElementById("toast-container");
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+document.getElementById('login-form').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const username = document.getElementById('login-user').value;
+  const password = document.getElementById('user-pass').value;
+
+  try {
+    const response = await fetch('http://localhost:9000/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: "include",  // important: sends cookies
+      body: JSON.stringify({ username, password })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      
+      // Access token is stored in localStorage
+      localStorage.setItem("accessToken", data.accessToken);
+      localStorage.setItem("username", username);
+
+      showToast("Login successful!", "success");
+      setTimeout(() => window.location.href = "index.html", 1000);
+    } else {
+      const errData = await response.json();
+      showToast(errData.message || "Login failed", "error");
+    }
+  } catch (err) {
+    console.error("Error:", err);
+    showToast("Server error, please try again later", "error");
+  }
+});
+</script>
+</body>
+</html>
